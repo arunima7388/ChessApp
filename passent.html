@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>En Passant — Chess Rule Explained</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="chess-nav">
+      <a class="nav-logo" href="chess.html"
+        ><img src="chessLogo.png" alt="Chess Logo" /><span class="nav-logo-text"
+          >Chess</span
+        ></a
+      >
+      <ul class="nav-links">
+        <li><a href="chess.html">Home</a></li>
+        <li><a href="index.html">Learn</a></li>
+        <li><a href="chessTerms.html">Terms</a></li>
+        <li><a href="chesspiece.html">Pieces</a></li>
+        <li><a href="play.html" class="btn-play">Play ♟</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <nav class="nav-mobile">
+      <a href="chess.html">Home</a>
+      <a href="index.html">Learn Chess</a>
+      <a href="chessTerms.html">Chess Terms</a>
+      <a href="chesspiece.html">Chess Pieces</a>
+      <a href="play.html" class="btn-play">Play ♟</a>
+    </nav>
+
+    <div class="page-hero" data-piece="♟">
+      <div class="breadcrumb">
+        <a href="chess.html">Home</a> ›
+        <a href="chessTerms.html">Chess Terms</a> › En Passant
+      </div>
+      <h1>En Passant</h1>
+      <p>
+        Chess's most surprising rule — know it so you're never caught off guard.
+      </p>
+    </div>
+
+    <main class="page-wrapper">
+      <a href="chessTerms.html" class="back-link">← Back to Chess Terms</a>
+
+      <div class="media-center">
+        <img
+          src="en.png"
+          alt="En Passant illustration"
+          style="max-height: 340px; width: auto"
+        />
+      </div>
+
+      <div class="toc">
+        <h3>Contents</h3>
+        <ul>
+          <li><a href="#what">What Is En Passant?</a></li>
+          <li><a href="#requirements">Requirements</a></li>
+          <li><a href="#history">History of En Passant</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+        </ul>
+      </div>
+
+      <div class="content-section" id="what">
+        <h2 class="section-title">What Is The En Passant Rule?</h2>
+        <p>
+          <em>En passant</em> is a French phrase meaning
+          <strong>"in passing"</strong> — which describes exactly how this
+          capture works.
+        </p>
+        <p>
+          Normally, pawns can only capture pieces diagonally in front of them.
+          But en passant is unique: it's the
+          <strong
+            >only capture in chess where the capturing piece does not land on
+            the captured piece's square</strong
+          >.
+        </p>
+
+        <div class="media-center">
+          <img
+            src="gif1.gif"
+            alt="En passant basic example"
+            style="max-height: 440px; width: auto"
+          />
+        </div>
+
+        <p>
+          To perform en passant, move your pawn diagonally one square forward
+          (to the square that the enemy pawn skipped over), and remove the enemy
+          pawn from the board.
+        </p>
+
+        <div class="media-center">
+          <img
+            src="gif2.gif"
+            alt="En passant capture animation"
+            style="max-height: 440px; width: auto"
+          />
+        </div>
+      </div>
+
+      <div class="content-section" id="requirements">
+        <h2 class="section-title">Requirements</h2>
+        <div class="info-box">
+          <strong
+            >All three conditions must be true for en passant to be
+            legal:</strong
+          >
+        </div>
+
+        <ol class="steps-list">
+          <li>
+            <div>
+              <strong>Your pawn has advanced exactly three ranks</strong> from
+              its starting square (rank 5 for White, rank 4 for Black).
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong
+                >The enemy pawn moved two squares on the very last turn</strong
+              >, landing right next to your pawn on an adjacent file.
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>You must take en passant immediately</strong> on the next
+              move — if you don't, the opportunity is gone forever.
+            </div>
+          </li>
+        </ol>
+
+        <div class="info-box">
+          <strong>Not allowed if:</strong> the capturing pawn has advanced four
+          or more squares, or if the enemy pawn landed next to yours via two
+          separate moves rather than one two-square advance.
+        </div>
+      </div>
+
+      <div class="content-section" id="history">
+        <h2 class="section-title">History of En Passant</h2>
+        <p>
+          En passant was created as a direct response to another rule change. In
+          early chess, pawns could only move one square at a time. To speed up
+          games, players modified the rules so pawns could leap two squares on
+          their first move.
+        </p>
+        <p>
+          This change made it easier to create a <strong>passed pawn</strong> —
+          a significant advantage. En passant was introduced to preserve the
+          strategic balance, ensuring a pawn couldn't simply skip past a
+          defending pawn to become passed without consequence.
+        </p>
+      </div>
+
+      <div class="content-section" id="conclusion">
+        <h2 class="section-title">Conclusion</h2>
+        <p>
+          Understanding en passant means you'll never be surprised by an
+          unexpected pawn capture. It also gives you one more attacking option
+          and helps you think more carefully about pawn structure.
+        </p>
+        <div
+          style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px"
+        >
+          <a href="checkmate.html" class="btn btn-primary"
+            >Learn Checkmate Patterns →</a
+          >
+          <a href="index.html" class="btn btn-secondary">Full Chess Guide</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="chess-footer">
+      <p>
+        Chess — An educational project inspired by
+        <a href="https://www.chess.com" target="_blank">chess.com</a>.
+      </p>
+    </footer>
+    <script src="main.js"></script>
+  </body>
+</html>

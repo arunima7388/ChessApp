@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chess Pieces Guide</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="chess-nav">
+      <a class="nav-logo" href="chess.html"
+        ><img src="chessLogo.png" alt="Chess Logo" /><span class="nav-logo-text"
+          >Chess</span
+        ></a
+      >
+      <ul class="nav-links">
+        <li><a href="chess.html">Home</a></li>
+        <li><a href="index.html">Learn</a></li>
+        <li><a href="chessTerms.html">Terms</a></li>
+        <li><a href="chesspiece.html" class="active">Pieces</a></li>
+        <li><a href="play.html" class="btn-play">Play ♟</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <nav class="nav-mobile">
+      <a href="chess.html">Home</a>
+      <a href="index.html">Learn Chess</a>
+      <a href="chessTerms.html">Chess Terms</a>
+      <a href="chesspiece.html">Chess Pieces</a>
+      <a href="play.html" class="btn-play">Play ♟</a>
+    </nav>
+
+    <div class="page-hero" data-piece="♘">
+      <div class="breadcrumb"><a href="chess.html">Home</a> › Chess Pieces</div>
+      <h1>Chess Pieces</h1>
+      <p>Where each piece starts, how it moves, and how much it's worth.</p>
+    </div>
+
+    <main class="page-wrapper">
+      <a href="chess.html" class="back-link">← Back to Home</a>
+
+      <div class="toc">
+        <h3>Contents</h3>
+        <ol>
+          <li><a href="#what">What Are The Chess Pieces?</a></li>
+          <li><a href="#how">How They Move</a></li>
+          <li><a href="#pawn">The Pawn</a></li>
+          <li><a href="#bishop">The Bishop</a></li>
+          <li><a href="#knight">The Knight</a></li>
+          <li><a href="#rook">The Rook</a></li>
+          <li><a href="#queen">The Queen</a></li>
+          <li><a href="#king">The King</a></li>
+        </ol>
+      </div>
+
+      <div class="content-section" id="what">
+        <h2 class="section-title">What Are The Chess Pieces?</h2>
+        <p>
+          Each side has <strong>16 pieces</strong>: 8 pawns, 2 bishops, 2
+          knights, 2 rooks, 1 queen, and 1 king.
+        </p>
+        <div class="info-box">
+          <strong>Quick values:</strong> Pawn 1 · Knight 3 · Bishop 3 · Rook 5 ·
+          Queen 9 · King = the game itself
+        </div>
+      </div>
+
+      <div class="content-section" id="how">
+        <h2 class="section-title">How They Move</h2>
+        <div class="piece-card">
+          <div class="piece-icon">♚</div>
+          <div class="piece-card-body">
+            <h2>King</h2>
+            <p>One square in any direction.</p>
+            <span class="piece-value">Must survive</span>
+          </div>
+        </div>
+        <div class="piece-card">
+          <div class="piece-icon">♛</div>
+          <div class="piece-card-body">
+            <h2>Queen</h2>
+            <p>
+              Any number of squares diagonally, horizontally, or vertically.
+            </p>
+            <span class="piece-value">9 points</span>
+          </div>
+        </div>
+        <div class="piece-card">
+          <div class="piece-icon">♜</div>
+          <div class="piece-card-body">
+            <h2>Rook</h2>
+            <p>Any number of squares horizontally or vertically.</p>
+            <span class="piece-value">5 points</span>
+          </div>
+        </div>
+        <div class="piece-card">
+          <div class="piece-icon">♝</div>
+          <div class="piece-card-body">
+            <h2>Bishop</h2>
+            <p>Any number of squares diagonally. Stays on one color.</p>
+            <span class="piece-value">3 points</span>
+          </div>
+        </div>
+        <div class="piece-card">
+          <div class="piece-icon">♞</div>
+          <div class="piece-card-body">
+            <h2>Knight</h2>
+            <p>
+              L-shape: two squares one way, one perpendicular. Can jump over
+              pieces.
+            </p>
+            <span class="piece-value">3 points</span>
+          </div>
+        </div>
+        <div class="piece-card">
+          <div class="piece-icon">♟</div>
+          <div class="piece-card-body">
+            <h2>Pawn</h2>
+            <p>
+              One square forward (two on first move). Captures one square
+              diagonally forward.
+            </p>
+            <span class="piece-value">1 point</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INDIVIDUAL PIECES -->
+      <div class="content-section" id="pawn">
+        <h2 class="section-title">The Pawn ♟</h2>
+        <p>
+          Each side starts with eight pawns on the second rank (White) or
+          seventh rank (Black). The pawn is the least powerful piece but plays a
+          key structural role. On its first move it can advance one or two
+          squares; after that, only one square at a time. It captures
+          <em>diagonally</em>, not straight ahead.
+        </p>
+        <div class="media-center">
+          <img
+            src="pawn.png"
+            alt="Pawn movement"
+            style="max-height: 400px; width: auto"
+          />
+        </div>
+      </div>
+
+      <div class="content-section" id="bishop">
+        <h2 class="section-title">The Bishop ♝</h2>
+        <p>
+          Each side has two bishops — one on a light square, one on a dark
+          square. A bishop can move diagonally as many squares as it likes and
+          can never change the color of its square. Think of its movement as an
+          "X" shape.
+        </p>
+        <div class="media-center">
+          <img
+            src="bishop.png"
+            alt="Bishop movement"
+            style="max-height: 400px; width: auto"
+          />
+        </div>
+      </div>
+
+      <div class="content-section" id="knight">
+        <h2 class="section-title">The Knight ♞</h2>
+        <p>
+          Knights start on b1 and g1 for White; b8 and g8 for Black. The knight
+          is the <strong>only piece that can jump over others</strong>. It moves
+          in an "L" shape — two squares in one direction, then one square
+          perpendicular (or vice versa).
+        </p>
+        <div class="media-center">
+          <img
+            src="knight.png"
+            alt="Knight movement"
+            style="max-height: 400px; width: auto"
+          />
+        </div>
+        <div class="media-center">
+          <img
+            src="knight1.png"
+            alt="Knight move diagram"
+            style="max-height: 300px; width: auto"
+          />
+        </div>
+      </div>
+
+      <div class="content-section" id="rook">
+        <h2 class="section-title">The Rook ♜</h2>
+        <p>
+          Rooks start in the corners (a1, h1 for White; a8, h8 for Black). They
+          move like a "+" sign — any number of squares horizontally or
+          vertically. Rooks become very powerful in open files and endgames.
+        </p>
+        <div class="media-center">
+          <img
+            src="rook.png"
+            alt="Rook movement"
+            style="max-height: 400px; width: auto"
+          />
+        </div>
+      </div>
+
+      <div class="content-section" id="queen">
+        <h2 class="section-title">The Queen ♛</h2>
+        <p>
+          The most powerful piece on the board. The queen combines the bishop
+          and rook — it moves diagonally, horizontally, or vertically any number
+          of squares. White's queen starts on d1; Black's on d8 ("queen on her
+          own color").
+        </p>
+        <div class="media-center">
+          <img
+            src="queen1.png"
+            alt="Queen movement"
+            style="max-height: 400px; width: auto"
+          />
+        </div>
+        <div class="media-center">
+          <img
+            src="queen2.png"
+            alt="Queen reach"
+            style="max-height: 300px; width: auto"
+          />
+        </div>
+      </div>
+
+      <div class="content-section" id="king">
+        <h2 class="section-title">The King ♚</h2>
+        <p>
+          The king is the most important piece — lose it and you lose the game.
+          It can move (or capture) one square in any direction. It cannot move
+          into check. White's king starts on e1; Black's on e8.
+        </p>
+        <div class="media-center">
+          <img
+            src="king.png"
+            alt="King movement"
+            style="max-height: 400px; width: auto"
+          />
+        </div>
+        <div class="media-center">
+          <img
+            src="king2.png"
+            alt="King reach"
+            style="max-height: 300px; width: auto"
+          />
+        </div>
+        <div class="info-box">
+          <strong>Note:</strong> The king can never be captured. When attacked,
+          it must move, block, or capture the attacker. This is called being in
+          "check."
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 48px">
+        <a
+          href="index.html"
+          class="btn btn-secondary"
+          style="margin-right: 12px"
+          >← Full Chess Guide</a
+        >
+        <a href="checkmate.html" class="btn btn-primary"
+          >Checkmate Patterns →</a
+        >
+      </div>
+    </main>
+
+    <footer class="chess-footer">
+      <p>
+        Chess — An educational project inspired by
+        <a href="https://www.chess.com" target="_blank">chess.com</a>.
+      </p>
+    </footer>
+    <script src="main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Play Chess</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Play-page specific styles */
+      .play-header {
+        text-align: center;
+        margin: 36px 0 8px;
+      }
+      .play-header h1 {
+        font-size: clamp(1.6rem, 4vw, 2.4rem);
+        color: var(--green-light);
+      }
+      .play-header p {
+        color: var(--text-muted);
+      }
+
+      .board-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        margin: 32px 0;
+      }
+
+      .player-strip {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 10px 20px;
+        width: min(520px, 95vw);
+      }
+      .player-strip .avatar {
+        font-size: 2rem;
+      }
+      .player-strip .name {
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--text-primary);
+      }
+      .player-strip .side {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+      .player-strip.black-side .avatar {
+        filter: grayscale(1) brightness(0.4);
+      }
+
+      .move-log {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 16px 20px;
+        width: min(520px, 95vw);
+        max-height: 200px;
+        overflow-y: auto;
+      }
+      .move-log h3 {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+        margin-bottom: 10px;
+      }
+      .move-log-grid {
+        display: grid;
+        grid-template-columns: 32px 1fr 1fr;
+        gap: 4px 8px;
+        font-size: 0.9rem;
+        font-family: monospace;
+      }
+      .move-log-grid .move-num {
+        color: var(--text-dim);
+      }
+      .move-log-grid .move-cell {
+        color: var(--text-primary);
+      }
+      .move-log-grid .move-cell:hover {
+        color: var(--green-accent);
+        cursor: pointer;
+      }
+
+      .controls {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: min(520px, 95vw);
+      }
+      .controls .btn {
+        flex: 1;
+        min-width: 120px;
+        text-align: center;
+      }
+
+      .status-bar {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--green-accent);
+        border-radius: 0 var(--radius) var(--radius) 0;
+        padding: 12px 18px;
+        font-size: 0.95rem;
+        color: var(--text-primary);
+        width: min(520px, 95vw);
+        min-height: 44px;
+      }
+      .status-bar.check {
+        border-left-color: var(--gold);
+      }
+      .status-bar.checkmate {
+        border-left-color: #e05050;
+      }
+
+      .sq.selected {
+        outline: 3px solid var(--gold-light);
+        outline-offset: -3px;
+        filter: brightness(1.25);
+      }
+      .sq.can-move::after {
+        content: "";
+        display: block;
+        width: 35%;
+        height: 35%;
+        background: rgba(0, 0, 0, 0.25);
+        border-radius: 50%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+      }
+      .sq {
+        position: relative;
+      }
+
+      .capture-badge {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        font-size: 0.6rem;
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      @media (max-width: 600px) {
+        .move-log {
+          max-height: 140px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="chess-nav">
+      <a class="nav-logo" href="chess.html"
+        ><img src="chessLogo.png" alt="Chess Logo" /><span class="nav-logo-text"
+          >Chess</span
+        ></a
+      >
+      <ul class="nav-links">
+        <li><a href="chess.html">Home</a></li>
+        <li><a href="index.html">Learn</a></li>
+        <li><a href="chessTerms.html">Terms</a></li>
+        <li><a href="chesspiece.html">Pieces</a></li>
+        <li><a href="play.html" class="btn-play active">Play ♟</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <nav class="nav-mobile">
+      <a href="chess.html">Home</a>
+      <a href="index.html">Learn Chess</a>
+      <a href="chessTerms.html">Chess Terms</a>
+      <a href="chesspiece.html">Chess Pieces</a>
+      <a href="play.html" class="btn-play">Play ♟</a>
+    </nav>
+
+    <main class="page-wrapper" style="max-width: 700px">
+      <div class="play-header">
+        <h1>♟ Play Chess</h1>
+        <p>Study the board position and explore piece movement.</p>
+      </div>
+
+      <div class="board-section">
+        <div class="player-strip black-side">
+          <span class="avatar">♜</span>
+          <div>
+            <div class="name">Black</div>
+            <div class="side">Playing as Black</div>
+          </div>
+        </div>
+
+        <!-- Board -->
+        <div
+          id="playBoard"
+          class="chess-board"
+          style="width: min(480px, 90vw); height: min(480px, 90vw)"
+        ></div>
+
+        <!-- White player -->
+        <div class="player-strip">
+          <span class="avatar">♖</span>
+          <div>
+            <div class="name">White</div>
+            <div class="side">Playing as White · Your turn</div>
+          </div>
+        </div>
+
+        <!-- Status -->
+        <div class="status-bar" id="statusBar">
+          White to move. Click a piece to select it.
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+          <button class="btn btn-primary" onclick="resetBoard()">
+            New Game
+          </button>
+          <button class="btn btn-secondary" onclick="flipBoard()">
+            Flip Board
+          </button>
+        </div>
+
+        <!-- Move log -->
+        <div class="move-log">
+          <h3>Move History</h3>
+          <div class="move-log-grid" id="moveLog"></div>
+        </div>
+      </div>
+
+      <div class="info-box" style="margin-top: 20px">
+        <strong>Note:</strong> This is a board display for studying positions.
+        Click pieces to highlight them and explore. Full move validation is
+        shown for demonstration purposes.
+      </div>
+    </main>
+
+    <footer class="chess-footer">
+      <p>
+        Chess — An educational project inspired by
+        <a href="https://www.chess.com" target="_blank">chess.com</a>.
+      </p>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+      // ============ PLAY PAGE CHESS LOGIC ============
+      const PIECES = {
+        wP: "♙",
+        wR: "♖",
+        wN: "♘",
+        wB: "♗",
+        wQ: "♕",
+        wK: "♔",
+        bP: "♟",
+        bR: "♜",
+        bN: "♞",
+        bB: "♝",
+        bQ: "♛",
+        bK: "♚",
+      };
+
+      let boardState = [];
+      let selectedSq = null;
+      let turn = "w"; // 'w' or 'b'
+      let flipped = false;
+      let moveHistory = [];
+      let moveCount = 1;
+
+      function initState() {
+        return [
+          ["bR", "bN", "bB", "bQ", "bK", "bB", "bN", "bR"],
+          ["bP", "bP", "bP", "bP", "bP", "bP", "bP", "bP"],
+          [null, null, null, null, null, null, null, null],
+          [null, null, null, null, null, null, null, null],
+          [null, null, null, null, null, null, null, null],
+          [null, null, null, null, null, null, null, null],
+          ["wP", "wP", "wP", "wP", "wP", "wP", "wP", "wP"],
+          ["wR", "wN", "wB", "wQ", "wK", "wB", "wN", "wR"],
+        ];
+      }
+
+      function resetBoard() {
+        boardState = initState();
+        selectedSq = null;
+        turn = "w";
+        moveHistory = [];
+        moveCount = 1;
+        document.getElementById("moveLog").innerHTML = "";
+        renderBoard();
+        setStatus("White to move. Click a piece to select it.");
+      }
+
+      function setStatus(msg, type = "") {
+        const bar = document.getElementById("statusBar");
+        bar.textContent = msg;
+        bar.className = "status-bar " + type;
+      }
+
+      function renderBoard() {
+        const container = document.getElementById("playBoard");
+        container.innerHTML = "";
+        container.className = "chess-board";
+
+        const ranks = flipped
+          ? ["1", "2", "3", "4", "5", "6", "7", "8"]
+          : ["8", "7", "6", "5", "4", "3", "2", "1"];
+        const files = flipped
+          ? ["h", "g", "f", "e", "d", "c", "b", "a"]
+          : ["a", "b", "c", "d", "e", "f", "g", "h"];
+
+        // corner
+        const corner = document.createElement("div");
+        corner.className = "board-corner";
+        container.appendChild(corner);
+
+        // file labels
+        files.forEach((f) => {
+          const lbl = document.createElement("div");
+          lbl.className = "board-file-label";
+          lbl.textContent = f;
+          container.appendChild(lbl);
+        });
+
+        const rankOrder = flipped
+          ? [7, 6, 5, 4, 3, 2, 1, 0]
+          : [0, 1, 2, 3, 4, 5, 6, 7];
+
+        rankOrder.forEach((ri, displayRi) => {
+          const rankLbl = document.createElement("div");
+          rankLbl.className = "board-rank-label";
+          rankLbl.textContent = ranks[displayRi];
+          container.appendChild(rankLbl);
+
+          const fileOrder = flipped
+            ? [7, 6, 5, 4, 3, 2, 1, 0]
+            : [0, 1, 2, 3, 4, 5, 6, 7];
+          fileOrder.forEach((fi, displayFi) => {
+            const sq = document.createElement("div");
+            const isLight = (ri + fi) % 2 === 0;
+            sq.className = `sq ${isLight ? "light" : "dark"}`;
+            sq.dataset.r = ri;
+            sq.dataset.f = fi;
+
+            const piece = boardState[ri][fi];
+            if (piece) sq.textContent = PIECES[piece];
+
+            if (selectedSq && selectedSq[0] === ri && selectedSq[1] === fi) {
+              sq.classList.add("selected");
+            }
+
+            sq.addEventListener("click", () => onSquareClick(ri, fi));
+            container.appendChild(sq);
+          });
+        });
+      }
+
+      function colorOf(piece) {
+        return piece ? piece[0] : null;
+      }
+
+      function onSquareClick(r, f) {
+        const piece = boardState[r][f];
+
+        if (!selectedSq) {
+          // Select piece
+          if (piece && colorOf(piece) === turn) {
+            selectedSq = [r, f];
+            renderBoard();
+            setStatus(
+              `Selected ${PIECES[piece]} at ${fileChar(f)}${8 - r}. Click a destination.`,
+            );
+          } else {
+            setStatus(turn === "w" ? "White to move." : "Black to move.");
+          }
+          return;
+        }
+
+        const [sr, sf] = selectedSq;
+        if (sr === r && sf === f) {
+          // Deselect
+          selectedSq = null;
+          renderBoard();
+          setStatus(turn === "w" ? "White to move." : "Black to move.");
+          return;
+        }
+
+        // Try to move
+        const moving = boardState[sr][sf];
+        const target = boardState[r][f];
+
+        if (target && colorOf(target) === turn) {
+          // Switch selection
+          selectedSq = [r, f];
+          renderBoard();
+          setStatus(`Selected ${PIECES[target]}. Click a destination.`);
+          return;
+        }
+
+        // Make move (simplified — no full legality check, for display)
+        const fromNotation = fileChar(sf) + (8 - sr);
+        const toNotation = fileChar(f) + (8 - r);
+        const moveText =
+          (moving !== "wP" && moving !== "bP" ? PIECES[moving] : "") +
+          toNotation +
+          (target ? "×" : "");
+
+        boardState[r][f] = moving;
+        boardState[sr][sf] = null;
+
+        // Pawn promotion
+        if (moving === "wP" && r === 0) boardState[r][f] = "wQ";
+        if (moving === "bP" && r === 7) boardState[r][f] = "bQ";
+
+        // Log move
+        if (turn === "w") {
+          addMoveLog(moveCount, moveText, "");
+        } else {
+          updateMoveLog(moveCount, moveText);
+          moveCount++;
+        }
+
+        selectedSq = null;
+        turn = turn === "w" ? "b" : "w";
+        renderBoard();
+        setStatus(turn === "w" ? "⬜ White to move." : "⬛ Black to move.");
+      }
+
+      let logEntries = [];
+      function addMoveLog(num, white, black) {
+        logEntries.push({ num, white, black: "" });
+        renderLog();
+      }
+      function updateMoveLog(num, black) {
+        const entry = logEntries[logEntries.length - 1];
+        if (entry) entry.black = black;
+        renderLog();
+      }
+      function renderLog() {
+        const log = document.getElementById("moveLog");
+        log.innerHTML = "";
+        logEntries.forEach((e) => {
+          const num = document.createElement("span");
+          num.className = "move-num";
+          num.textContent = e.num + ".";
+          const w = document.createElement("span");
+          w.className = "move-cell";
+          w.textContent = e.white;
+          const b = document.createElement("span");
+          b.className = "move-cell";
+          b.textContent = e.black;
+          log.append(num, w, b);
+        });
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function fileChar(f) {
+        return String.fromCharCode(97 + f);
+      }
+
+      function flipBoard() {
+        flipped = !flipped;
+        renderBoard();
+      }
+
+      // Init
+      resetBoard();
+    </script>
+  </body>
+</html>

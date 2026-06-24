@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn Chess — Rules & Guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="chess-nav">
+  <a class="nav-logo" href="chess.html">
+    <img src="chessLogo.png" alt="Chess Logo">
+    <span class="nav-logo-text">Chess</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="chess.html">Home</a></li>
+    <li><a href="About.html" class="active">Learn</a></li>
+    <li><a href="chessTerms.html">Terms</a></li>
+    <li><a href="chesspiece.html">Pieces</a></li>
+    <li><a href="play.html" class="btn-play">Play ♟</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<nav class="nav-mobile">
+  <a href="chess.html">Home</a>
+  <a href="About.html">Learn Chess</a>
+  <a href="chessTerms.html">Chess Terms</a>
+  <a href="chesspiece.html">Chess Pieces</a>
+  <a href="play.html" class="btn-play">Play ♟</a>
+</nav>
+
+<div class="page-hero" data-piece="♛">
+  <div class="breadcrumb"><a href="chess.html">Home</a> › Learn Chess</div>
+  <h1>Learn Chess</h1>
+  <p>Everything you need to go from beginner to confident player — rules, pieces, special moves, and strategy.</p>
+</div>
+
+<main class="page-wrapper">
+  <a href="chess.html" class="back-link">← Back to Home</a>
+
+  <!-- TOC -->
+  <div class="toc">
+    <h3>Contents</h3>
+    <ol>
+      <li><a href="#what">What Is Chess?</a></li>
+      <li><a href="#rules">Rules</a>
+        <ul>
+          <li><a href="#equipment">Equipment</a></li>
+          <li><a href="#pieces">Chess Pieces</a></li>
+          <li><a href="#setup">Initial Setup</a></li>
+          <li><a href="#movement">Piece Movement &amp; Captures</a></li>
+          <li><a href="#check">Check &amp; Checkmate</a></li>
+          <li><a href="#special">Special Rules</a></li>
+          <li><a href="#outcome">Game Outcome</a></li>
+          <li><a href="#time">Time Controls</a></li>
+        </ul>
+      </li>
+      <li><a href="#notation">Chess Notation</a></li>
+      <li><a href="#competition">Chess Competition</a></li>
+      <li><a href="#conclusion">Conclusion</a></li>
+    </ol>
+  </div>
+
+  <!-- WHAT IS CHESS -->
+  <div class="content-section" id="what">
+    <h2 class="section-title">What Is Chess?</h2>
+    <p>Chess is a board game played between two players that simulates a war between two kingdoms. It is one of the most popular games in the world, with millions playing it both recreationally and competitively. Chess is a turn-based strategy game with no hidden information — the element of luck is virtually non-existent.</p>
+    <div class="media-center">
+      <img src="chessboard.png" alt="Chess Board" style="max-height:400px;width:auto">
+    </div>
+  </div>
+
+  <!-- RULES -->
+  <div class="content-section" id="rules">
+    <h2 class="section-title">Rules</h2>
+    <p>Chess has many pieces and rules. Here's a video overview by IM Danny Rensch:</p>
+    <div class="media-center">
+      <iframe width="100%" height="360" style="max-width:700px;border-radius:8px;border:2px solid #3d3a36"
+        src="https://www.youtube.com/embed/ej_fnsdsksA" title="How To Play Chess" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- EQUIPMENT -->
+  <div class="content-section" id="equipment">
+    <h2>Equipment</h2>
+    <p>To play chess, you need at minimum a set of chess pieces and a chessboard. A chess clock is required for timed games.</p>
+    <p>Each army contains: <strong>8 pawns, 2 knights, 2 bishops, 2 rooks, 1 queen, 1 king</strong>. Light pieces are called White; dark pieces are Black.</p>
+    <div class="media-center"><img src="chesspage.png" alt="Chess Pieces" style="max-height:120px;width:auto"></div>
+  </div>
+
+  <!-- PIECES SECTION -->
+  <div class="content-section" id="pieces">
+    <h2>Chess Pieces</h2>
+    <p>There are six types of pieces, each with a distinct movement and value:</p>
+    <div class="media-center"><img src="a.png" alt="Piece values" style="max-height:220px;width:auto"></div>
+    <div class="info-box">
+      <strong>Point values:</strong> Pawn = 1 · Knight = 3 · Bishop = 3 · Rook = 5 · Queen = 9 · King = invaluable
+    </div>
+  </div>
+
+  <!-- SETUP -->
+  <div class="content-section" id="setup">
+    <h2>Initial Setup</h2>
+    <p>White pawns go on rank 2, Black pawns on rank 7. Rooks fill the corners, followed by knights, bishops, then the queen (on her own color) and king.</p>
+    <div class="chess-board-wrap js-board"></div>
+    <p style="text-align:center;color:var(--text-muted);font-size:0.85rem;margin-top:10px">📷 The initial setup for a chess game.</p>
+  </div>
+
+  <!-- MOVEMENT -->
+  <div class="content-section" id="movement">
+    <h2>Piece Movement &amp; Captures</h2>
+    <div class="piece-card">
+      <div class="piece-icon">♟</div>
+      <div class="piece-card-body">
+        <h2>Pawn</h2>
+        <p>Moves one square forward (or two on its first move). Captures diagonally one square forward. Cannot move backward.</p>
+        <span class="piece-value">1 point</span>
+      </div>
+    </div>
+    <div class="piece-card">
+      <div class="piece-icon">♝</div>
+      <div class="piece-card-body">
+        <h2>Bishop</h2>
+        <p>Moves any number of squares diagonally. Stays on one color throughout the game.</p>
+        <span class="piece-value">3 points</span>
+      </div>
+    </div>
+    <div class="piece-card">
+      <div class="piece-icon">♞</div>
+      <div class="piece-card-body">
+        <h2>Knight</h2>
+        <p>Moves in an "L" shape — two squares in one direction, one perpendicular. The only piece that can jump over others.</p>
+        <span class="piece-value">3 points</span>
+      </div>
+    </div>
+    <div class="piece-card">
+      <div class="piece-icon">♜</div>
+      <div class="piece-card-body">
+        <h2>Rook</h2>
+        <p>Moves any number of squares vertically or horizontally. Participates in the castling special move.</p>
+        <span class="piece-value">5 points</span>
+      </div>
+    </div>
+    <div class="piece-card">
+      <div class="piece-icon">♛</div>
+      <div class="piece-card-body">
+        <h2>Queen</h2>
+        <p>The most powerful piece. Moves diagonally, horizontally, or vertically any number of squares.</p>
+        <span class="piece-value">9 points</span>
+      </div>
+    </div>
+    <div class="piece-card">
+      <div class="piece-icon">♚</div>
+      <div class="piece-card-body">
+        <h2>King</h2>
+        <p>Moves one square in any direction. Losing the king means losing the game — protect it at all costs.</p>
+        <span class="piece-value">Invaluable</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECK -->
+  <div class="content-section" id="check">
+    <h2>Check &amp; Checkmate</h2>
+    <p>When the king is under attack, it is in <strong>check</strong>. The attacked player must escape check by blocking, moving the king, or capturing the attacking piece. If none are possible, it's <strong>checkmate</strong> — the attacker wins.</p>
+    <a href="checkmate.html" class="btn btn-secondary" style="margin-top:8px">Learn Checkmate Patterns →</a>
+  </div>
+
+  <!-- SPECIAL RULES -->
+  <div class="content-section" id="special">
+    <h2>Special Rules</h2>
+
+    <h3>1. Castling</h3>
+    <p>The king moves two squares toward a rook; the rook jumps to the other side of the king. You can only castle if neither piece has moved, there are no pieces between them, and the king is not in check or passing through check.</p>
+
+    <h3>2. Pawn Promotion</h3>
+    <p>When a pawn reaches the opposite side of the board, it promotes to any minor or major piece — almost always a queen.</p>
+
+    <h3>3. En Passant</h3>
+    <p>A special pawn capture that can only happen immediately after an opponent's pawn advances two squares past yours.</p>
+    <a href="passent.html" class="btn btn-secondary" style="margin-top:8px">Learn En Passant →</a>
+  </div>
+
+  <!-- OUTCOME -->
+  <div class="content-section" id="outcome">
+    <h2>Game Outcomes</h2>
+    <p>A player can <strong>win</strong> by checkmate, opponent resignation, or opponent's clock running out. A game can <strong>draw</strong> by stalemate, threefold repetition, the 50-move rule, dead position, or mutual agreement.</p>
+  </div>
+
+  <!-- TIME -->
+  <div class="content-section" id="time">
+    <h2>Time Controls</h2>
+    <p>Competitive chess uses clocks. Games are classified by time: <strong>Classical</strong> (60+ min each), <strong>Rapid</strong> (10–60 min), <strong>Blitz</strong> (3–5 min), and <strong>Bullet</strong> (1–2 min).</p>
+  </div>
+
+  <!-- NOTATION -->
+  <div class="content-section" id="notation">
+    <h2 class="section-title">Chess Notation</h2>
+    <p>Algebraic notation identifies each square by a file letter (a–h) and rank number (1–8). Moves record the piece type and destination square, e.g., <code style="background:var(--bg-card);padding:1px 6px;border-radius:4px;color:var(--green-accent)">Nf3</code> = Knight to f3.</p>
+    <div class="media-center"><img src="notation.png" alt="Chess notation diagram" style="max-height:400px;width:auto"></div>
+  </div>
+
+  <!-- COMPETITION -->
+  <div class="content-section" id="competition">
+    <h2 class="section-title">Chess Competition</h2>
+    <p>Chess has a rich competitive scene with events for every level. The most prestigious tournament is the <strong>World Chess Championship</strong>, contested between the reigning champion and a challenger.</p>
+  </div>
+
+  <!-- CONCLUSION -->
+  <div class="content-section" id="conclusion">
+    <h2 class="section-title">Conclusion</h2>
+    <p>You now know everything needed to play your first chess game. Explore the links below to dive deeper.</p>
+    <div class="card-grid">
+      <a href="chesspiece.html" style="text-decoration:none"><div class="card"><img src="explore.png" class="card-img" alt="Pieces"><div class="card-body"><h3>Chess Pieces</h3><p>Deep dive into each piece's movement.</p></div></div></a>
+      <a href="passent.html" style="text-decoration:none"><div class="card"><img src="passent.png" class="card-img" alt="En Passant"><div class="card-body"><h3>En Passant</h3><p>Master chess's trickiest rule.</p></div></div></a>
+      <a href="checkmate.html" style="text-decoration:none"><div class="card"><img src="Checkmate.png" class="card-img" alt="Checkmate"><div class="card-body"><h3>Checkmate</h3><p>Learn winning patterns.</p></div></div></a>
+    </div>
+  </div>
+</main>
+
+<footer class="chess-footer">
+  <p>Chess — An educational project inspired by <a href="https://www.chess.com" target="_blank">chess.com</a>.</p>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

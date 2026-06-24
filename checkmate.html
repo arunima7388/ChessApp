@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkmate Patterns</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="chess-nav">
+      <a class="nav-logo" href="chess.html"
+        ><img src="chessLogo.png" alt="Chess Logo" /><span class="nav-logo-text"
+          >Chess</span
+        ></a
+      >
+      <ul class="nav-links">
+        <li><a href="chess.html">Home</a></li>
+        <li><a href="index.html">Learn</a></li>
+        <li><a href="chessTerms.html">Terms</a></li>
+        <li><a href="chesspiece.html">Pieces</a></li>
+        <li><a href="play.html" class="btn-play">Play ♟</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <nav class="nav-mobile">
+      <a href="chess.html">Home</a>
+      <a href="index.html">Learn Chess</a>
+      <a href="chessTerms.html">Chess Terms</a>
+      <a href="chesspiece.html">Chess Pieces</a>
+      <a href="play.html" class="btn-play">Play ♟</a>
+    </nav>
+
+    <div class="page-hero" data-piece="♚">
+      <div class="breadcrumb">
+        <a href="chess.html">Home</a> ›
+        <a href="chessTerms.html">Chess Terms</a> › Checkmate
+      </div>
+      <h1>Checkmate Patterns</h1>
+      <p>
+        Study these essential mating patterns to become a sharper attacker and a
+        more solid defender.
+      </p>
+    </div>
+
+    <main class="page-wrapper">
+      <a href="chessTerms.html" class="back-link">← Back to Chess Terms</a>
+
+      <div class="media-center">
+        <img
+          src="Checkmate.png"
+          alt="Checkmate"
+          style="max-height: 360px; width: auto"
+        />
+      </div>
+
+      <div class="toc">
+        <h3>Contents</h3>
+        <ul>
+          <li><a href="#what">What Is Checkmate?</a></li>
+          <li><a href="#types">Types of Checkmates</a></li>
+          <li><a href="#twoRooks">Two-Rook Checkmate</a></li>
+          <li><a href="#kingQueen">King &amp; Queen Checkmate</a></li>
+          <li><a href="#rook">King &amp; One Rook Checkmate</a></li>
+          <li><a href="#kingBishop">King &amp; Two Bishops Checkmate</a></li>
+          <li><a href="#rankMate">Back Rank Mate</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+        </ul>
+      </div>
+
+      <div class="content-section" id="what">
+        <h2 class="section-title">What Is Checkmate?</h2>
+        <p>
+          When a king is attacked (<strong>in check</strong>) and has no legal
+          move to escape, it is checkmate. The game ends immediately — the
+          player who delivered checkmate wins.
+        </p>
+        <p>
+          Checkmating your opponent is one of three ways to
+          <a href="win.html">win a chess game</a>. You can also win if your
+          opponent resigns or if their clock runs out.
+        </p>
+        <div class="info-box">
+          <strong>Important:</strong> A king can never legally move into a
+          square attacked by the opponent — so checkmate is a total trap with no
+          escape.
+        </div>
+      </div>
+
+      <div class="content-section" id="types">
+        <h2 class="section-title">Types of Checkmates</h2>
+        <p>
+          Checkmating patterns are recurring models that let you force a
+          checkmate with specific piece combinations. Learning them makes you a
+          far more dangerous attacker.
+        </p>
+      </div>
+
+      <div class="content-section" id="twoRooks">
+        <h2>Two-Rook Checkmate (Lawnmower Mate)</h2>
+        <p>
+          Also called "rook rolling," this is one of the most straightforward
+          endgame patterns. Use both rooks to systematically cut the enemy king
+          down rank by rank until it's trapped on the edge of the board.
+        </p>
+        <div class="media-center">
+          <img
+            src="gif3.gif"
+            alt="Two-rook checkmate animation"
+            style="max-height: 480px; width: auto"
+          />
+        </div>
+      </div>
+
+      <div class="content-section" id="kingQueen">
+        <h2>King &amp; Queen Checkmate</h2>
+        <p>
+          When a pawn promotes to a queen, you'll often face this endgame. Use
+          the "boxing method" — shrink the box around the enemy king with your
+          queen, then use your king to help deliver the final blow on the edge
+          of the board.
+        </p>
+        <div class="media-center">
+          <img
+            src="gif4.gif"
+            alt="King and queen checkmate animation"
+            style="max-height: 480px; width: auto"
+          />
+        </div>
+      </div>
+
+      <div class="content-section" id="rook">
+        <h2>King &amp; One Rook Checkmate</h2>
+        <p>
+          Push the enemy king to the edge using your king to cut off escape
+          squares, then use the rook to deliver checkmate along the back rank or
+          file.
+        </p>
+        <div class="media-center">
+          <img
+            src="gif5.gif"
+            alt="King and rook checkmate animation"
+            style="max-height: 480px; width: auto"
+          />
+        </div>
+      </div>
+
+      <div class="content-section" id="kingBishop">
+        <h2>King &amp; Two Bishops Checkmate</h2>
+        <p>
+          More complex than the rook mates. Force the enemy king to the edge,
+          then push it to a corner where both bishops and your king can trap it.
+        </p>
+        <div class="media-center">
+          <img
+            src="gif6.gif"
+            alt="Two bishops checkmate animation"
+            style="max-height: 480px; width: auto"
+          />
+        </div>
+      </div>
+
+      <div class="content-section" id="rankMate">
+        <h2>Back Rank Mate</h2>
+        <p>
+          Very common in practical play. If the opponent's king is sheltered
+          behind pawns on the back rank with no escape square, a rook or queen
+          sliding along that rank delivers instant checkmate. Always watch for
+          this pattern — and protect your own king from it!
+        </p>
+        <div class="media-center">
+          <img
+            src="gif7.gif"
+            alt="Back rank mate animation"
+            style="max-height: 480px; width: auto"
+          />
+        </div>
+      </div>
+
+      <div class="content-section" id="conclusion">
+        <h2 class="section-title">Conclusion</h2>
+        <p>
+          The more checkmate patterns you know, the faster you'll spot
+          opportunities in your games. Study them actively and practice
+          recognizing them from the defender's side too — anticipating threats
+          is half the battle.
+        </p>
+        <div
+          style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px"
+        >
+          <a href="win.html" class="btn btn-primary">How to Win at Chess →</a>
+          <a href="index.html" class="btn btn-secondary">Full Chess Guide</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="chess-footer">
+      <p>
+        Chess — An educational project inspired by
+        <a href="https://www.chess.com" target="_blank">chess.com</a>.
+      </p>
+    </footer>
+    <script src="main.js"></script>
+  </body>
+</html>
